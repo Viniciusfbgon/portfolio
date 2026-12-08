@@ -17,7 +17,7 @@ export type SiteLinks = {
 
 const links: SiteLinks = {
   github: 'https://github.com/Viniciusfbgon',
-  linkedin: null,
+  linkedin: 'https://www.linkedin.com/in/vin%C3%ADcius-gon%C3%A7alves-6905632b2/',
   email: null,
   resume: null,
 }
@@ -66,16 +66,16 @@ export type ContactLink = {
   external: boolean
 }
 
-/** Lista de contatos disponíveis, na ordem pedida (LinkedIn, GitHub, E-mail, Currículo). */
+/** Lista de contatos disponíveis, na ordem: GitHub, LinkedIn, E-mail, Currículo. */
 export function getContactLinks(): ContactLink[] {
   const { linkedin, github, email } = site.links
   const links: ContactLink[] = []
 
-  if (linkedin) {
-    links.push({ kind: 'linkedin', label: 'LinkedIn', value: handleFromUrl(linkedin), href: linkedin, external: true })
-  }
   if (github) {
     links.push({ kind: 'github', label: 'GitHub', value: handleFromUrl(github), href: github, external: true })
+  }
+  if (linkedin) {
+    links.push({ kind: 'linkedin', label: 'LinkedIn', value: handleFromUrl(linkedin), href: linkedin, external: true })
   }
   if (email) {
     links.push({ kind: 'email', label: 'E-mail', value: email, href: `mailto:${email}`, external: false })
@@ -89,5 +89,10 @@ export function getContactLinks(): ContactLink[] {
 
 function handleFromUrl(url: string) {
   const parts = url.replace(/\/+$/, '').split('/')
-  return parts[parts.length - 1] ?? url
+  const handle = parts[parts.length - 1] ?? url
+  try {
+    return decodeURIComponent(handle) // %C3%AD → í
+  } catch {
+    return handle
+  }
 }
