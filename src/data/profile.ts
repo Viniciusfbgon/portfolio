@@ -36,6 +36,28 @@ export const experiences: readonly Experience[] = [
       'Testes e validação',
     ],
   },
+  {
+    organization: 'Monitoria acadêmica',
+    role: 'BCC-701 Programação de Computadores I / BCC-104 Algoritmos e Programação',
+    period: 'Set 2025 — Fev 2026',
+    highlights: [
+      'Auxílio a estudantes no aprendizado de lógica de programação',
+      'Estruturas básicas de programação',
+      'Resolução de problemas computacionais',
+      'Implementação de algoritmos em Python',
+    ],
+  },
+  {
+    organization: 'TerraLab',
+    role: 'DataMLOps — Primeira experiência',
+    period: 'Jun 2025 — Fev 2026',
+    highlights: [
+      'Atuação com DataMLOps',
+      'Ingresso após processo seletivo com 5 sprints semanais',
+      'Git, GitLab CI/CD, Linux e Docker',
+      'Deploy e backups na Google Cloud (GCP)',
+    ],
+  },
 ]
 
 export type SkillDomain = {
