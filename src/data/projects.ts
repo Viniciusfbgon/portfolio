@@ -376,7 +376,7 @@ export const projects: readonly Project[] = [
       alt: 'Pessoa sorrindo segurando um celular com o app Vexi aberto, com notebook e caneca do Vexi sobre a mesa',
       position: '50% 30%',
     },
-    github: 'https://github.com/Viniciusfbgon/app-financas',
+    link: { label: 'Baixar APK', href: 'https://expo.dev/accounts/viniciusfbgon/projects/app-financas/builds/c6a995ad-8eb7-4234-bcf5-ebaedfe400ea' },
     caseStudy: {
       overview: [
         {
@@ -422,6 +422,12 @@ export const projects: readonly Project[] = [
             'Captura automática dos dados de gastos.',
             'Armazenamento dos dados em nuvem.',
           ],
+        },
+      ],
+      links: [
+        {
+          type: 'links',
+          links: [{ label: 'Baixar o APK para Android (build no Expo)', href: 'https://expo.dev/accounts/viniciusfbgon/projects/app-financas/builds/c6a995ad-8eb7-4234-bcf5-ebaedfe400ea' }],
         },
       ],
     },
