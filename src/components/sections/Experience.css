@@ -1,0 +1,121 @@
+.experience {
+  border-top: 1px solid var(--color-line);
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+}
+
+.timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  padding: var(--space-6) 0 var(--space-6) var(--space-6);
+  border-left: 1px solid var(--color-line);
+}
+
+.timeline__item:first-child {
+  padding-top: var(--space-2);
+}
+
+.timeline__aside {
+  display: flex;
+  gap: var(--space-4);
+  color: var(--color-muted);
+}
+
+.timeline__index {
+  color: var(--color-accent);
+}
+
+.timeline__period {
+  font-size: 0.6875rem;
+  line-height: 1.6;
+}
+
+.timeline__node {
+  position: absolute;
+  top: calc(var(--space-6) + 0.35rem);
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--color-accent);
+  background: var(--color-bg);
+}
+
+.timeline__item:first-child .timeline__node {
+  top: calc(var(--space-2) + 0.35rem);
+}
+
+.timeline__org {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.05;
+}
+
+.timeline__role {
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.timeline__list {
+  display: grid;
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+
+.timeline__list li {
+  display: flex;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+  font-size: 0.9375rem;
+}
+
+.timeline__list li::before {
+  flex: none;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.9;
+  content: '—';
+}
+
+@media (min-width: 900px) {
+  .timeline__item {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--space-7);
+    padding: var(--space-7) 0;
+    border-top: 1px solid var(--color-line);
+    border-left: 0;
+  }
+
+  .timeline__item:first-child {
+    padding-top: var(--space-7);
+  }
+
+  .timeline__item:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .timeline__aside {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .timeline__node,
+  .timeline__item:first-child .timeline__node {
+    top: -5px;
+    left: 0;
+  }
+
+  .timeline__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+}

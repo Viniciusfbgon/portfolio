@@ -10,19 +10,14 @@
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
-    "@react-three/drei": "latest",
-    "@react-three/fiber": "latest",
-    "vite": "latest",
-    "typescript": "latest",
     "react": "latest",
     "react-dom": "latest",
     "react-icons": "latest",
-    "three": "latest"
+    "typescript": "latest",
+    "vite": "latest"
   },
   "devDependencies": {
     "@types/react": "latest",
-    "@types/react-dom": "latest",
-    "@types/three": "latest",
-    "vite-plugin-glsl": "latest"
+    "@types/react-dom": "latest"
   }
 }

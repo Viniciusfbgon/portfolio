@@ -1,0 +1,130 @@
+.projects__grid {
+  display: grid;
+  gap: clamp(3.5rem, 2.5rem + 4vw, 5rem);
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.project__media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  transition: border-color var(--dur) ease;
+}
+
+.project:hover .project__media {
+  border-color: var(--color-muted);
+}
+
+.project-media__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--ease-out);
+}
+
+.project:hover .project-media__img {
+  transform: scale(1.03);
+}
+
+.project__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+}
+
+.project__meta-rule {
+  width: 2rem;
+  height: 1px;
+  background: var(--color-line);
+  transition: width var(--dur) var(--ease-out), background-color var(--dur) ease;
+}
+
+.project:hover .project__meta-rule {
+  width: 3rem;
+  background: var(--color-accent);
+}
+
+.project__title {
+  margin-top: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.project__title a {
+  transition: color var(--dur-fast) ease;
+}
+
+.project__title a:hover,
+.project__title a:focus-visible {
+  color: var(--color-accent);
+}
+
+.project__summary {
+  max-width: 52ch;
+  margin-top: var(--space-3);
+  color: var(--color-muted);
+}
+
+.project .tag-list {
+  margin-top: var(--space-5);
+}
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+}
+
+.project__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.project__link svg {
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.project__link:hover svg,
+.project__link:focus-visible svg {
+  transform: translateX(3px);
+}
+
+.project__link--muted {
+  color: var(--color-muted);
+}
+
+.project__link--muted:hover {
+  color: var(--color-text);
+}
+
+@media (min-width: 800px) {
+  .projects__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+  }
+
+  /* ritmo editorial: segunda coluna deslocada */
+  .project:nth-child(even) {
+    margin-top: clamp(4rem, 8vw, 8rem);
+  }
+}
