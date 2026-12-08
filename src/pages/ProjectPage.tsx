@@ -10,6 +10,7 @@ import {
 } from '../data/projects'
 import { publicUrl, site } from '../data/site'
 import { ProjectMedia } from '../components/sections/Projects'
+import { Carousel } from '../components/ui/Carousel'
 import { TagList } from '../components/ui/ui'
 import './ProjectPage.css'
 
@@ -138,9 +139,15 @@ export function ProjectPage({ project }: { project: Project }) {
             ) : null}
           </dl>
 
-          <div className="case__media pv-host" data-reveal>
-            <ProjectMedia project={project} eager />
-          </div>
+          {project.gallery && project.gallery.length > 0 ? (
+            <div className="case__media case__media--carousel" data-reveal>
+              <Carousel images={project.gallery} label={`Fotos do projeto ${project.title}`} />
+            </div>
+          ) : (
+            <div className="case__media pv-host" data-reveal>
+              <ProjectMedia project={project} eager />
+            </div>
+          )}
         </div>
       </header>
 

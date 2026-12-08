@@ -90,6 +90,13 @@
   border: 1px solid var(--color-line);
 }
 
+/* o carrossel tem moldura e controles próprios */
+.case__media--carousel {
+  aspect-ratio: auto;
+  overflow: visible;
+  border: 0;
+}
+
 @media (min-width: 900px) {
   .case__hero .container {
     display: grid;

@@ -38,6 +38,8 @@ export const caseSections = [
 
 export type CaseSectionKey = (typeof caseSections)[number]['key']
 
+export type GalleryImage = { src: string; alt: string; caption: string }
+
 export type Project = {
   slug: string
   number: string
@@ -52,6 +54,8 @@ export type Project = {
    */
   image?: { src: string; alt: string; fit?: 'cover' | 'contain'; background?: string }
   github?: string
+  /** Fotos exibidas em carrossel na página do projeto (na ordem do desenvolvimento) */
+  gallery?: readonly GalleryImage[]
   /** Página externa do projeto (site, demo, documentação) */
   link?: { label: string; href: string }
   /** Conteúdo do estudo de caso. A seção `technologies` é gerada a partir de `technologies`. */
@@ -143,14 +147,80 @@ export const projects: readonly Project[] = [
     },
   },
   {
-    slug: 'mainboard',
+    slug: 'teste-de-carga',
     number: '02',
-    title: 'MainBoard | Fórmula UFMG',
-    category: 'Sistemas embarcados',
+    title: 'Teste de Carga | Fórmula UFMG',
+    category: 'Aquisição de dados',
     summary:
-      'Comunicação, telemetria e integração entre sistemas eletrônicos de um veículo de competição.',
-    technologies: ['ESP32', 'CAN Bus', 'PCB', 'Sistemas embarcados'],
+      'Aquisição em tempo real de tensão, corrente e potência de um motor, com envio por Wi-Fi a partir de um ESP32 e gráfico no computador.',
+    technologies: ['ESP32', 'Wi-Fi', 'INA219', 'L298N', 'PCB', 'Dashboard'],
     visual: 'mainboard',
+    image: {
+      src: 'projetos/teste-de-carga/03-placa-soldada.jpg',
+      alt: 'Placa do teste de carga soldada, com ESP32, sensor INA219 e driver L298N, ligada a uma fonte de bancada de 12 V',
+    },
+    gallery: [
+      {
+        src: 'projetos/teste-de-carga/01-esquematico.jpg',
+        alt: 'Esquemático do circuito com ESP32, sensor INA219, driver L298N, ventoinha e alimentação de 12 V',
+        caption: 'Etapa 1 — Montagem do esquemático',
+      },
+      {
+        src: 'projetos/teste-de-carga/02-protoboard.jpg',
+        alt: 'Circuito montado em protoboard com ESP32, sensor INA219, driver L298N e ventoinha, ao lado de fonte de bancada e osciloscópio',
+        caption: 'Etapa 2 — Testes em protoboard',
+      },
+      {
+        src: 'projetos/teste-de-carga/03-placa-soldada.jpg',
+        alt: 'Placa final soldada com ESP32, sensor INA219 e driver L298N ligada a uma fonte de bancada de 12 V',
+        caption: 'Etapa 3 — Soldagem final na placa',
+      },
+      {
+        src: 'projetos/teste-de-carga/04-dashboard.jpg',
+        alt: 'Dashboard no computador mostrando tensão, corrente e potência e um gráfico das três grandezas',
+        caption: 'Dashboard com tensão, corrente e potência',
+      },
+    ],
+    caseStudy: {
+      overview: [
+        {
+          type: 'text',
+          text: 'Sistema de teste de carga desenvolvido para a Fórmula UFMG 2026. Um ESP32 lê as grandezas elétricas do motor e envia os dados por Wi-Fi para um computador, onde são exibidos em tempo real.',
+        },
+      ],
+      goals: [
+        {
+          type: 'text',
+          text: 'Aquisitar em tempo real grandezas do motor — tensão, corrente e potência —, enviar esses dados por Wi-Fi pelo ESP32 e plotar um gráfico dessas grandezas físicas no computador.',
+        },
+      ],
+      architecture: [
+        {
+          type: 'list',
+          items: [
+            'ESP32: controla a leitura e envia os dados por Wi-Fi.',
+            'INA219: sensor de tensão e corrente, ligado ao ESP32 pelo barramento I2C (SDA/SCL).',
+            'L298N: driver que aciona a carga.',
+            'Alimentação de 12 V.',
+            'Dashboard no computador: valores de tensão, corrente e potência e gráfico geral das três grandezas.',
+          ],
+        },
+      ],
+      implementation: [
+        {
+          type: 'text',
+          text: 'O projeto passou por três etapas de desenvolvimento:',
+        },
+        {
+          type: 'list',
+          items: [
+            'Montagem do esquemático.',
+            'Testes em protoboard.',
+            'Soldagem final na placa.',
+          ],
+        },
+      ],
+    },
   },
   {
     slug: 'power-distribution-module',
