@@ -223,24 +223,136 @@ export const projects: readonly Project[] = [
     },
   },
   {
-    slug: 'power-distribution-module',
+    slug: 'sprints-datamlops',
     number: '03',
-    title: 'Power Distribution Module',
-    category: 'Eletrônica',
+    title: 'Sprints DataMLOps | TerraLab',
+    category: 'Cloud & DevOps',
     summary:
-      'Distribuição, proteção e gerenciamento de energia dos sistemas elétricos de um veículo de competição.',
-    technologies: ['PCB', 'Relés', 'MOSFETs', 'Eletrônica automotiva'],
-    visual: 'power',
+      'Cinco desafios semanais do processo seletivo de DataMLOps do TerraLab, em Ouro Preto: Git, Linux, Docker, redes, CI/CD e deploy na Google Cloud.',
+    technologies: ['Git', 'GitLab CI/CD', 'Linux', 'Docker', 'Docker Compose', 'GCP', 'Node.js', 'PostgreSQL'],
+    visual: 'cloud',
+    image: {
+      src: 'projetos/sprints-datamlops/terralab.png',
+      alt: 'Logo do TerraLab: um globo terrestre envolvido por uma órbita azul',
+      fit: 'contain',
+      background: '#e7ece6',
+    },
+    github: 'https://github.com/Viniciusfbgon/Sprints-DataMLOps',
+    caseStudy: {
+      overview: [
+        {
+          type: 'text',
+          text: 'Para ingressar no TerraLab, em Ouro Preto, onde atuei com DataMLOps, passei por cinco desafios (sprints), cada um com uma semana de duração. As sprints me prepararam para atuar com infraestrutura, automação e práticas modernas de deploy.',
+        },
+      ],
+      implementation: [
+        {
+          type: 'list',
+          items: [
+            'Sprint 1 — Versionamento com Git e GitLab, comandos avançados em Linux, automação de tarefas com crontab e introdução ao Google Cloud Platform (GCP).',
+            'Sprint 2 — Criação e gerenciamento de containers com Docker, manipulação de buckets no GCP e primeiros conceitos de cultura DevOps.',
+            'Sprint 3 — Fundamentos de redes de computadores, metodologias ágeis com Scrum e construção de pipelines automatizados com GitLab CI/CD.',
+            'Sprint 4 — Deploy completo de uma API Node.js com banco PostgreSQL usando Docker Compose na GCP, com foco em escalabilidade e resiliência.',
+            'Sprint 5 — CI/CD com ambientes isolados (build, test, deploy) e automação de backups diários para o Cloud Storage.',
+          ],
+        },
+      ],
+      architecture: [
+        {
+          type: 'text',
+          text: 'Nas sprints finais, a aplicação ficou organizada assim:',
+        },
+        {
+          type: 'list',
+          items: [
+            'API em Node.js e banco PostgreSQL em dois containers gerenciados pelo Docker Compose, numa instância da GCP, com reinício automático dos containers.',
+            'Pipeline no GitLab CI/CD com três estágios: build, test e deploy.',
+            'Script de backup do PostgreSQL com agendamento automático, enviando os backups diários para um bucket do Cloud Storage.',
+          ],
+        },
+      ],
+      operation: [
+        {
+          type: 'list',
+          items: [
+            'Build: gera a imagem Docker da aplicação.',
+            'Test: sobe um PostgreSQL como serviço, cria a tabela, inicia a API e testa os endpoints com requisições HTTP.',
+            'Deploy: autentica na GCP com uma service account e publica os arquivos no bucket — apenas na branch main.',
+            'Backup: gera o dump do banco com pg_dump, compacta com gzip, envia para o Cloud Storage e remove a cópia local.',
+          ],
+        },
+        {
+          type: 'code',
+          language: 'yaml',
+          caption: '.gitlab-ci.yml — trecho resumido',
+          code: "stages:\n  - build\n  - test\n  - deploy\n\nbuild:\n  stage: build\n  script:\n    - docker build -t app-node:latest .\n\ntest:\n  stage: test\n  image: node:18\n  services:\n    - postgres:13\n  script:\n    - npm install\n    - npm start > server.log 2>&1 &\n    - curl http://localhost:3001/getInfo\n\ndeploy:\n  stage: deploy\n  image: google/cloud-sdk:alpine\n  script:\n    - gcloud auth activate-service-account --key-file /tmp/key.json\n    - gsutil cp -r public/* gs://$GCP_BUCKET_NAME/\n  only:\n    - main",
+        },
+      ],
+    },
   },
   {
-    slug: 'cloud-automation',
+    slug: 'cs50',
     number: '04',
-    title: 'Cloud & Automation',
-    category: 'Infraestrutura e automação',
+    title: 'CS50: Introduction to Computer Science | Harvard',
+    category: 'Ciência da computação',
     summary:
-      'Projetos relacionados à infraestrutura em nuvem, redes e automação de processos.',
-    technologies: ['AWS', 'Python', 'Docker', 'DevOps'],
+      'Curso introdutório de ciência da computação da Universidade de Harvard: algoritmos, estruturas de dados, C, Python, SQL e desenvolvimento web.',
+    technologies: ['C', 'Python', 'SQL', 'HTML', 'CSS', 'JavaScript', 'Flask'],
     visual: 'cloud',
+    image: {
+      src: 'projetos/cs50/harvard.jpg',
+      alt: 'Notebook aberto exibindo o logo da Universidade de Harvard',
+    },
+    github: 'https://github.com/Viniciusfbgon/Harvard-Course/tree/main/codes',
+    caseStudy: {
+      overview: [
+        {
+          type: 'text',
+          text: 'CS50: Introduction to Computer Science, ministrado por David J. Malan na Universidade de Harvard. Curso de nível introdutório voltado para iniciantes que desejam aprender os fundamentos da computação. Ensina a pensar de forma algorítmica e a resolver problemas de programação com eficiência.',
+        },
+        {
+          type: 'text',
+          text: 'Durante o curso, aprendi:',
+        },
+        {
+          type: 'list',
+          items: [
+            'Fundamentos de ciência da computação e lógica de programação.',
+            'Conceitos como algoritmos, abstração, estruturas de dados, encapsulamento, segurança e engenharia de software.',
+            'Desenvolvimento web com HTML, CSS e JavaScript.',
+            'Programação em C, Python e SQL.',
+            'Criação de projetos práticos baseados em problemas reais, como biologia, criptografia, finanças e jogos.',
+            'Apresentação de projeto final e interação com uma comunidade global de estudantes.',
+          ],
+        },
+      ],
+      implementation: [
+        {
+          type: 'text',
+          text: 'Conteúdo do curso, semana a semana:',
+        },
+        {
+          type: 'list',
+          items: [
+            'Semana 0 — Scratch.',
+            'Semana 1 — C: variáveis e condições.',
+            'Semana 2 — Arrays (C).',
+            'Semana 3 — Algoritmos de busca e ordenação (C).',
+            'Semana 4 — Memória (C).',
+            'Semana 5 — Estruturas de dados (C).',
+            'Semana 6 — Python.',
+            'Semana 7 — SQL (SQL e Python).',
+            'Semana 8 — HTML, CSS e JavaScript.',
+            'Semana 9 — Flask (Python).',
+            'Semana 10 — Projeto final.',
+          ],
+        },
+        {
+          type: 'text',
+          text: 'Alguns dos exercícios do repositório: caesar, substitution, dna, finance, speller, filter-more, tideman, fiftyville e movies.',
+        },
+      ],
+    },
   },
 ]
 

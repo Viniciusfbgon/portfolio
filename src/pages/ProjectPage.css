@@ -145,6 +145,7 @@
 .case__section {
   display: grid;
   gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
   scroll-margin-top: var(--space-5);
 }
 
@@ -164,6 +165,7 @@
 .case__section-body {
   display: grid;
   gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
   max-width: 68ch;
 }
 
