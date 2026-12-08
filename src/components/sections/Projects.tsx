@@ -7,7 +7,7 @@ import './Projects.css'
 
 export function ProjectMedia({ project, eager = false }: { project: Project; eager?: boolean }) {
   if (project.image) {
-    const { src, alt, fit = 'cover', background } = project.image
+    const { src, alt, fit = 'cover', background, position } = project.image
     return (
       <img
         className={`project-media__img project-media__img--${fit}`}
@@ -15,7 +15,7 @@ export function ProjectMedia({ project, eager = false }: { project: Project; eag
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
-        style={background ? { background } : undefined}
+        style={background || position ? { background, objectPosition: position } : undefined}
       />
     )
   }

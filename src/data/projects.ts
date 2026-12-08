@@ -32,6 +32,7 @@ export const caseSections = [
   { key: 'technologies', label: 'Tecnologias utilizadas' },
   { key: 'implementation', label: 'Desenvolvimento e implementação' },
   { key: 'results', label: 'Testes e resultados' },
+  { key: 'next', label: 'Próximos passos' },
   { key: 'gallery', label: 'Galeria de imagens' },
   { key: 'links', label: 'Links relacionados' },
 ] as const
@@ -52,7 +53,14 @@ export type Project = {
    * Foto real do projeto (substitui a ilustração quando existir).
    * `fit: 'contain'` mostra a imagem inteira sobre `background` (útil para renders 3D).
    */
-  image?: { src: string; alt: string; fit?: 'cover' | 'contain'; background?: string }
+  image?: {
+    src: string
+    alt: string
+    fit?: 'cover' | 'contain'
+    background?: string
+    /** Enquadramento no corte (object-position), ex.: '50% 30%' */
+    position?: string
+  }
   github?: string
   /** Fotos exibidas em carrossel na página do projeto (na ordem do desenvolvimento) */
   gallery?: readonly GalleryImage[]
@@ -350,6 +358,70 @@ export const projects: readonly Project[] = [
         {
           type: 'text',
           text: 'Alguns dos exercícios do repositório: caesar, substitution, dna, finance, speller, filter-more, tideman, fiftyville e movies.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'vexi',
+    number: '05',
+    title: 'Vexi | App de finanças',
+    category: 'Desenvolvimento mobile',
+    summary:
+      'Aplicativo de gerenciamento de gastos para Android. Primeira versão, sem backend, com banco de dados local no telefone e distribuída em APK.',
+    technologies: ['React', 'TypeScript', 'Android', 'Banco de dados local', 'APK'],
+    visual: 'cloud',
+    image: {
+      src: 'projetos/vexi/vexi.png',
+      alt: 'Pessoa sorrindo segurando um celular com o app Vexi aberto, com notebook e caneca do Vexi sobre a mesa',
+      position: '50% 30%',
+    },
+    github: 'https://github.com/Viniciusfbgon/app-financas',
+    caseStudy: {
+      overview: [
+        {
+          type: 'text',
+          text: 'Vexi é o meu aplicativo de gerenciamento de gastos. Esta é a primeira versão do app.',
+        },
+      ],
+      goals: [
+        {
+          type: 'text',
+          text: 'Os objetivos desta primeira versão eram:',
+        },
+        {
+          type: 'list',
+          items: [
+            'Adicionar os gastos manualmente.',
+            'Organizar os gastos por categorias.',
+            'Definir limites de gasto por categoria.',
+            'Comparar os gastos por semana e por mês.',
+          ],
+        },
+      ],
+      architecture: [
+        {
+          type: 'text',
+          text: 'Primeira versão do app, ainda sem backend: os dados ficam armazenados em um banco de dados local no próprio telefone.',
+        },
+      ],
+      implementation: [
+        {
+          type: 'text',
+          text: 'O app foi disponibilizado em APK para download e instalação em celulares Android.',
+        },
+      ],
+      next: [
+        {
+          type: 'text',
+          text: 'Ficam para a próxima versão:',
+        },
+        {
+          type: 'list',
+          items: [
+            'Captura automática dos dados de gastos.',
+            'Armazenamento dos dados em nuvem.',
+          ],
         },
       ],
     },
