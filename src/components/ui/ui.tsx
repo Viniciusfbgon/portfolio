@@ -49,7 +49,8 @@ type ButtonLinkProps = {
   href: string
   variant?: 'primary' | 'ghost'
   external?: boolean
-  icon?: ReactNode
+  /** `false` remove o ícone */
+  icon?: ReactNode | false
   children: ReactNode
 }
 
@@ -61,9 +62,11 @@ export function ButtonLink({ href, variant = 'primary', external = false, icon, 
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
       <span>{children}</span>
-      <span className="button__icon" aria-hidden="true">
-        {icon ?? <FiArrowUpRight />}
-      </span>
+      {icon === false ? null : (
+        <span className="button__icon" aria-hidden="true">
+          {icon ?? <FiArrowUpRight />}
+        </span>
+      )}
     </a>
   )
 }

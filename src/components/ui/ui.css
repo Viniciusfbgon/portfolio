@@ -123,14 +123,20 @@
 }
 
 .button--ghost {
-  color: var(--color-text);
+  justify-content: center;
+  min-width: 8.5rem;
   border-color: var(--color-line);
-  background: transparent;
+  border-radius: 6px;
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: var(--fs-base);
+  font-weight: 500;
 }
 
 .button--ghost:hover,
 .button--ghost:focus-visible {
-  border-color: var(--color-text);
+  border-color: var(--color-muted);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 /* ---------- Tags ---------- */

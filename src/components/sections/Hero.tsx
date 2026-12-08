@@ -1,13 +1,7 @@
-import { FiArrowDown, FiArrowUpRight } from 'react-icons/fi'
+import { FiArrowDown } from 'react-icons/fi'
 import { publicUrl, resumeUrl, site } from '../../data/site'
 import { ButtonLink } from '../ui/ui'
 import './Hero.css'
-
-const facts = [
-  { index: '01', label: 'Formação', value: 'UFMG' },
-  { index: '02', label: 'Engenharia', value: 'Fórmula UFMG' },
-  { index: '03', label: 'Experiência', value: 'ForceOne' },
-] as const
 
 export function Hero() {
   return (
@@ -44,11 +38,10 @@ export function Hero() {
             <ButtonLink href="#projetos" icon={<FiArrowDown />}>
               Explorar projetos
             </ButtonLink>
-            {resumeUrl ? (
-              <ButtonLink href={resumeUrl} variant="ghost" external icon={<FiArrowUpRight />}>
-                Currículo
-              </ButtonLink>
-            ) : null}
+            {/* Coloque o PDF em public/curriculo.pdf */}
+            <ButtonLink href={resumeUrl ?? publicUrl('curriculo.pdf')} variant="ghost" external icon={false}>
+              Currículo
+            </ButtonLink>
           </div>
         </div>
 
@@ -68,25 +61,7 @@ export function Hero() {
             <span className="hero__corner hero__corner--bl" aria-hidden="true" />
             <span className="hero__corner hero__corner--br" aria-hidden="true" />
           </div>
-          <figcaption className="hero__caption mono">
-            <span>Fig. 01</span>
-            <span className="hero__caption-rule" aria-hidden="true" />
-            <span>Fórmula UFMG</span>
-          </figcaption>
         </figure>
-      </div>
-
-      <div className="container">
-        <ul className="hero__facts" aria-label="Resumo">
-          {facts.map((fact, index) => (
-            <li key={fact.index} className="hero__fact hero__enter" style={{ '--enter': 6 + index }}>
-              <span className="mono hero__fact-label">
-                <span className="accent">{fact.index}</span> / {fact.label}
-              </span>
-              <span className="hero__fact-value">{fact.value}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   )

@@ -148,73 +148,6 @@
 .hero__corner--bl { bottom: 10px; left: 10px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
 .hero__corner--br { right: 10px; bottom: 10px; border-right-width: 1.5px; border-bottom-width: 1.5px; }
 
-.hero__caption {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  color: var(--color-muted);
-  font-size: 0.6875rem;
-}
-
-.hero__caption-rule {
-  flex: 1;
-  height: 1px;
-  background: var(--color-line);
-}
-
-/* ---------- Faixa de informações ---------- */
-.hero__facts {
-  display: grid;
-  margin-top: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
-  border-top: 1px solid var(--color-line);
-}
-
-.hero__fact {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding-block: var(--space-4);
-  border-bottom: 1px solid var(--color-line);
-}
-
-.hero__fact-label {
-  color: var(--color-muted);
-  font-size: 0.6875rem;
-}
-
-.hero__fact-value {
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  text-align: right;
-}
-
-@media (min-width: 720px) {
-  .hero__facts {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-bottom: 1px solid var(--color-line);
-  }
-
-  .hero__fact {
-    flex-direction: column;
-    gap: var(--space-2);
-    padding: var(--space-5) var(--space-5) var(--space-5) 0;
-    border-bottom: 0;
-  }
-
-  .hero__fact + .hero__fact {
-    padding-left: var(--space-5);
-    border-left: 1px solid var(--color-line);
-  }
-
-  .hero__fact-value {
-    font-size: 1.25rem;
-    text-align: left;
-  }
-}
-
 /* ---------- Desktop ---------- */
 @media (min-width: 1024px) {
   .hero {
@@ -232,7 +165,7 @@
 
   .hero__frame {
     aspect-ratio: 1 / 1;
-    max-height: calc(100svh - var(--nav-h) - 15rem);
+    max-height: calc(100svh - var(--nav-h) - 9rem);
     width: 100%;
   }
 
@@ -282,5 +215,17 @@
 @keyframes hero-blink {
   50% {
     opacity: 0.25;
+  }
+}
+
+/* celular: mantém os dois botões lado a lado */
+@media (max-width: 479px) {
+  .hero__actions .button {
+    gap: var(--space-3);
+    padding-inline: var(--space-4);
+  }
+
+  .hero__actions .button--ghost {
+    min-width: 0;
   }
 }
