@@ -46,17 +46,105 @@ export type Project = {
   summary: string
   technologies: readonly string[]
   visual: ProjectVisualKind
-  /** Foto real do projeto (substitui a ilustração quando existir) */
-  image?: { src: string; alt: string }
+  /**
+   * Foto real do projeto (substitui a ilustração quando existir).
+   * `fit: 'contain'` mostra a imagem inteira sobre `background` (útil para renders 3D).
+   */
+  image?: { src: string; alt: string; fit?: 'cover' | 'contain'; background?: string }
   github?: string
+  /** Página externa do projeto (site, demo, documentação) */
+  link?: { label: string; href: string }
   /** Conteúdo do estudo de caso. A seção `technologies` é gerada a partir de `technologies`. */
   caseStudy?: Partial<Record<CaseSectionKey, readonly CaseBlock[]>>
 }
 
 export const projects: readonly Project[] = [
   {
-    slug: 'mainboard',
+    slug: 'pedal-eletronico',
     number: '01',
+    title: 'Pedal Eletrônico | Fórmula UFMG',
+    category: 'Instrumentação',
+    summary:
+      'Pedal do acelerador (APPS) do carro #05 da Fórmula UFMG, projetado para que os sinais do pedal cheguem até o motor de forma confiável.',
+    technologies: ['APPS', 'Sensores Hall', 'Potenciômetro linear KPM12J', 'Instrumentação', 'FSAE'],
+    visual: 'pedal',
+    image: {
+      src: 'projetos/pedal-eletronico/pedal-3d.png',
+      alt: 'Modelo 3D do pedal eletrônico do acelerador, com braço, mola, sensor e base de fixação',
+      fit: 'contain',
+      background: '#e8ebef',
+    },
+    link: { label: 'Página do projeto', href: 'https://viniciusfbgon.github.io/pedais/' },
+    caseStudy: {
+      overview: [
+        {
+          type: 'text',
+          text: 'Projeto do pedal do acelerador do carro #05 da Fórmula UFMG (APPS 2026), desenvolvido no subgrupo de Eletrônica. O APPS (Accelerator Pedal Position Sensor) é o sensor que informa ao sistema a posição do pedal.',
+        },
+      ],
+      goals: [
+        {
+          type: 'text',
+          text: 'Construir um pedal em que a transmissão dos sinais APPS, desde o pedal até o motor, seja confiável.',
+        },
+      ],
+      context: [
+        {
+          type: 'text',
+          text: 'O pedal usa dois sensores independentes. Pelo regulamento FSAE (regra T.4.2.3), os dois sinais devem ter inclinação e offset diferentes.',
+        },
+      ],
+      architecture: [
+        {
+          type: 'text',
+          text: 'O projeto compara duas arquiteturas candidatas para o sensor:',
+        },
+        {
+          type: 'list',
+          items: [
+            'Sensor Hall: dois sensores Hall fixos, um em cada garfo do pivô, leem o ângulo de um ímã diametral que gira com o eixo do pedal.',
+            'Potenciômetro linear: dois potenciômetros lineares KPM12J, um de cada lado, funcionam como bielas entre o braço do pedal e a base.',
+          ],
+        },
+      ],
+      operation: [
+        {
+          type: 'list',
+          items: [
+            'Hall: o eixo é travado no braço por um pino e gira em buchas, sem bielas. Cada ponta do eixo leva um ímã diametral, com o CI Hall a cerca de 1,5 mm. A leitura do ângulo do campo magnético é feita sem contato, portanto sem desgaste.',
+            'Hall: o giro é espelhado. Um sensor vê o ímã girar no sentido horário e o outro no anti-horário, então o sentido de leitura (DIR) é programado de forma diferente em cada CI.',
+            'Potenciômetro: uma ponta do sensor é presa no braço e a outra num garfo fixo na base. Ao girar o pedal, a distância entre as rótulas muda e o cursor do sensor se desloca.',
+            'Potenciômetro: cada sensor é preso a um raio diferente do pivô, o que dá a cada um uma inclinação própria.',
+          ],
+        },
+      ],
+      decisions: [
+        {
+          type: 'list',
+          items: [
+            'Hall: o zero e a faixa de cada CI são programados para gerar inclinação e offset diferentes, atendendo à regra T.4.2.3.',
+            'Hall: com 20° de curso, cada 1° de folga do ímã vira 5 pontos percentuais de diferença entre os sensores. Por isso o ímã precisa estar travado no eixo.',
+            'Potenciômetro: com a biela perpendicular ao braço no meio do curso, o curso no sensor é ≈ 2·r·sen(Δθ/2), com erro de cerca de 0,1% em relação ao ângulo.',
+            'Potenciômetro: rótulas nas duas pontas fazem o sensor trabalhar só na direção axial, sem carga lateral. Batentes e molas ficam no pedal, não no sensor.',
+          ],
+        },
+      ],
+      links: [
+        {
+          type: 'links',
+          links: [
+            { label: 'Página do projeto (APPS 2026)', href: 'https://viniciusfbgon.github.io/pedais/' },
+            { label: 'Modelo interativo: pedal com sensor Hall', href: 'https://viniciusfbgon.github.io/pedais/pedais/pedal-hall.html' },
+            { label: 'Modelo interativo: pedal com potenciômetro', href: 'https://viniciusfbgon.github.io/pedais/pedais/pedal-potenciometro.html' },
+            { label: 'Apresentação: arquitetura dos sensores (.pptx)', href: 'https://viniciusfbgon.github.io/pedais/slides/APPS_2026_arquitetura_sensores.pptx' },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: 'mainboard',
+    number: '02',
     title: 'MainBoard | Fórmula UFMG',
     category: 'Sistemas embarcados',
     summary:
@@ -66,23 +154,13 @@ export const projects: readonly Project[] = [
   },
   {
     slug: 'power-distribution-module',
-    number: '02',
+    number: '03',
     title: 'Power Distribution Module',
     category: 'Eletrônica',
     summary:
       'Distribuição, proteção e gerenciamento de energia dos sistemas elétricos de um veículo de competição.',
     technologies: ['PCB', 'Relés', 'MOSFETs', 'Eletrônica automotiva'],
     visual: 'power',
-  },
-  {
-    slug: 'sensores-do-pedal',
-    number: '03',
-    title: 'Sistema de sensores do pedal',
-    category: 'Instrumentação',
-    summary:
-      'Integração de sensores de posição, redundância e segurança em sistemas eletrônicos veiculares.',
-    technologies: ['Sensores Hall', 'Instrumentação', 'Sistemas embarcados'],
-    visual: 'pedal',
   },
   {
     slug: 'cloud-automation',

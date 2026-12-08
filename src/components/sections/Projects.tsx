@@ -1,4 +1,4 @@
-import { FiArrowRight, FiGithub } from 'react-icons/fi'
+import { FiArrowRight, FiArrowUpRight, FiGithub } from 'react-icons/fi'
 import { projectHref, projects, type Project } from '../../data/projects'
 import { publicUrl } from '../../data/site'
 import { ProjectVisual } from '../ui/ProjectVisual'
@@ -7,13 +7,15 @@ import './Projects.css'
 
 export function ProjectMedia({ project, eager = false }: { project: Project; eager?: boolean }) {
   if (project.image) {
+    const { src, alt, fit = 'cover', background } = project.image
     return (
       <img
-        className="project-media__img"
-        src={publicUrl(project.image.src)}
-        alt={project.image.alt}
+        className={`project-media__img project-media__img--${fit}`}
+        src={publicUrl(src)}
+        alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
+        style={background ? { background } : undefined}
       />
     )
   }
@@ -54,6 +56,13 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <FiArrowRight aria-hidden="true" />
           <span className="sr-only"> de {project.title}</span>
         </a>
+        {project.link ? (
+          <a className="project__link project__link--muted" href={project.link.href} target="_blank" rel="noopener noreferrer">
+            <span className="link-underline">{project.link.label}</span>
+            <FiArrowUpRight aria-hidden="true" />
+            <span className="sr-only"> de {project.title}</span>
+          </a>
+        ) : null}
         {project.github ? (
           <a className="project__link project__link--muted" href={project.github} target="_blank" rel="noopener noreferrer">
             <FiGithub aria-hidden="true" />

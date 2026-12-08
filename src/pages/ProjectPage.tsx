@@ -116,6 +116,16 @@ export function ProjectPage({ project }: { project: Project }) {
               <dt className="mono">Tecnologias</dt>
               <dd>{project.technologies.join(' · ')}</dd>
             </div>
+            {project.link ? (
+              <div>
+                <dt className="mono">Link</dt>
+                <dd>
+                  <a className="link-underline" href={project.link.href} target="_blank" rel="noopener noreferrer">
+                    {project.link.label} <FiArrowUpRight aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
+            ) : null}
             {project.github ? (
               <div>
                 <dt className="mono">Código</dt>

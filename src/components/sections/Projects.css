@@ -29,6 +29,10 @@
   transition: transform 900ms var(--ease-out);
 }
 
+.project-media__img--contain {
+  object-fit: contain;
+}
+
 .project:hover .project-media__img {
   transform: scale(1.03);
 }
