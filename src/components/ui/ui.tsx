@@ -49,17 +49,20 @@ type ButtonLinkProps = {
   href: string
   variant?: 'primary' | 'ghost'
   external?: boolean
+  /** Baixa o arquivo com este nome em vez de abrir */
+  download?: string
   /** `false` remove o ícone */
   icon?: ReactNode | false
   children: ReactNode
 }
 
-export function ButtonLink({ href, variant = 'primary', external = false, icon, children }: ButtonLinkProps) {
+export function ButtonLink({ href, variant = 'primary', external = false, download, icon, children }: ButtonLinkProps) {
   return (
     <a
       className={`button button--${variant}`}
       href={href}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      {...(download ? { download } : {})}
     >
       <span>{children}</span>
       {icon === false ? null : (

@@ -44,6 +44,7 @@ export function Contact() {
                   className="contact__link"
                   href={link.href}
                   {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  {...(link.download ? { download: link.download } : {})}
                 >
                   <span className="contact__link-icon" aria-hidden="true">
                     {icons[link.kind]}

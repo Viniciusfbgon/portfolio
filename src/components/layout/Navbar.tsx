@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { FiArrowUpRight } from 'react-icons/fi'
-import { navItems, resumeUrl, site } from '../../data/site'
+import { FiDownload } from 'react-icons/fi'
+import { navItems, resumeFileName, resumeUrl, site } from '../../data/site'
 import { useScrollSpy } from '../../hooks/useScrollSpy'
 import './Navbar.css'
 
@@ -99,8 +99,8 @@ export function Navbar({ isHome }: { isHome: boolean }) {
             ))}
           </ul>
           {resumeUrl ? (
-            <a className="nav__resume" href={resumeUrl} target="_blank" rel="noopener noreferrer">
-              Currículo <FiArrowUpRight aria-hidden="true" />
+            <a className="nav__resume" href={resumeUrl} download={resumeFileName}>
+              Currículo <FiDownload aria-hidden="true" />
             </a>
           ) : null}
         </nav>
@@ -145,8 +145,8 @@ export function Navbar({ isHome }: { isHome: boolean }) {
 
           <div className="nav__panel-footer">
             {resumeUrl ? (
-              <a className="nav__panel-meta link-underline" href={resumeUrl} target="_blank" rel="noopener noreferrer">
-                Currículo ↗
+              <a className="nav__panel-meta link-underline" href={resumeUrl} download={resumeFileName}>
+                Baixar currículo ↓
               </a>
             ) : null}
             {site.links.github ? (

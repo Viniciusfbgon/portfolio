@@ -19,7 +19,7 @@ const links: SiteLinks = {
   github: 'https://github.com/Viniciusfbgon',
   linkedin: 'https://www.linkedin.com/in/vin%C3%ADcius-gon%C3%A7alves-6905632b2/',
   email: null,
-  resume: null,
+  resume: 'curriculo.pdf',
 }
 
 export const site = {
@@ -46,6 +46,9 @@ export const publicUrl = (path: string) => `${import.meta.env.BASE_URL}${path.re
 
 export const resumeUrl = site.links.resume ? publicUrl(site.links.resume) : null
 
+/** Nome do arquivo salvo quando o visitante baixa o currículo */
+export const resumeFileName = 'CV-Vinicius-Freitas.pdf'
+
 export type NavItem = { id: string; label: string }
 
 export const navItems: readonly NavItem[] = [
@@ -64,6 +67,8 @@ export type ContactLink = {
   value: string
   href: string
   external: boolean
+  /** Quando definido, o link baixa o arquivo com este nome */
+  download?: string
 }
 
 /** Lista de contatos disponíveis, na ordem: GitHub, LinkedIn, E-mail, Currículo. */
@@ -81,7 +86,7 @@ export function getContactLinks(): ContactLink[] {
     links.push({ kind: 'email', label: 'E-mail', value: email, href: `mailto:${email}`, external: false })
   }
   if (resumeUrl) {
-    links.push({ kind: 'resume', label: 'Currículo', value: 'Download PDF', href: resumeUrl, external: true })
+    links.push({ kind: 'resume', label: 'Currículo', value: 'Baixar PDF', href: resumeUrl, external: false, download: resumeFileName })
   }
 
   return links

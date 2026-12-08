@@ -1,5 +1,5 @@
 import { FiArrowDown } from 'react-icons/fi'
-import { publicUrl, resumeUrl, site } from '../../data/site'
+import { publicUrl, resumeFileName, resumeUrl, site } from '../../data/site'
 import { ButtonLink } from '../ui/ui'
 import './Hero.css'
 
@@ -38,8 +38,7 @@ export function Hero() {
             <ButtonLink href="#projetos" icon={<FiArrowDown />}>
               Explorar projetos
             </ButtonLink>
-            {/* Coloque o PDF em public/curriculo.pdf */}
-            <ButtonLink href={resumeUrl ?? publicUrl('curriculo.pdf')} variant="ghost" external icon={false}>
+            <ButtonLink href={resumeUrl ?? publicUrl('curriculo.pdf')} variant="ghost" download={resumeFileName} icon={false}>
               Currículo
             </ButtonLink>
           </div>
