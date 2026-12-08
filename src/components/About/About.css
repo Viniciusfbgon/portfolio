@@ -111,6 +111,7 @@
 
 .about__photo {
   object-fit: cover;
+  object-position: 58% center;
 }
 
 .about__photo-placeholder {
