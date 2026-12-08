@@ -25,6 +25,13 @@ const links: SiteLinks = {
 export const site = {
   name: 'Vinicius Freitas',
   url: 'https://viniciusfbgon.github.io/portfolio/',
+  /** Foto da seção Sobre ("Engenharia na prática") */
+  aboutPhoto: {
+    src: 'foto-escola-engenharia.jpg',
+    width: 1200,
+    height: 1600,
+    alt: 'Vinicius Freitas em frente ao painel da Escola de Engenharia da UFMG',
+  },
   photo: {
     src: 'foto-perfil.jpeg',
     width: 1328,

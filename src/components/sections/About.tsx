@@ -13,7 +13,7 @@ const specs = [
   { label: 'Curso', value: 'Eng. de Controle e Automação' },
   { label: 'Instituição', value: 'UFMG' },
   { label: 'Equipe', value: 'Fórmula UFMG · Eletrônica' },
-  { label: 'Atuação', value: 'Cloud & DevOps' },
+  { label: 'Atuação', value: 'Manufatura e Testes em Softwares' },
 ] as const
 
 export function About() {
@@ -27,18 +27,14 @@ export function About() {
             <div className="about__frame">
               <img
                 className="about__photo"
-                src={publicUrl(site.photo.src)}
-                width={site.photo.width}
-                height={site.photo.height}
-                alt={site.photo.alt}
+                src={publicUrl(site.aboutPhoto.src)}
+                width={site.aboutPhoto.width}
+                height={site.aboutPhoto.height}
+                alt={site.aboutPhoto.alt}
                 loading="lazy"
                 decoding="async"
               />
             </div>
-            <figcaption className="about__caption mono">
-              <span>Fig. 02</span>
-              <span>Fórmula UFMG — Carro nº 5</span>
-            </figcaption>
           </figure>
 
           <div className="about__content">

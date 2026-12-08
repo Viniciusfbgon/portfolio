@@ -25,7 +25,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 56% 40%;
+  object-position: 50% 60%;
   filter: grayscale(0.2) contrast(1.05);
   transition: transform 1200ms var(--ease-out), filter 600ms ease;
 }
@@ -33,14 +33,6 @@
 .about__figure:hover .about__photo {
   filter: none;
   transform: scale(1.03);
-}
-
-.about__caption {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-4);
-  color: var(--color-muted);
-  font-size: 0.6875rem;
 }
 
 .about__content {
@@ -98,7 +90,7 @@
   }
 
   .about__photo {
-    object-position: 55% 45%;
+    object-position: 50% 55%;
   }
 }
 
